@@ -1,0 +1,11 @@
+{
+  "segments": [
+    {"name":"Staff","vlan":10,"network":"10.20.0.0/26","gateway":"10.20.0.1","hosts":45},
+    {"name":"Guest","vlan":20,"network":"10.20.0.64/27","gateway":"10.20.0.65","hosts":25},
+    {"name":"Services","vlan":30,"network":"10.20.0.96/28","gateway":"10.20.0.97","hosts":9},
+    {"name":"Management","vlan":40,"network":"10.20.0.112/29","gateway":"10.20.0.113","hosts":4}
+  ],
+  "trunk":[10,20,30,40],
+  "routes":["10.20.0.0/26","10.20.0.64/27","10.20.0.96/28","10.20.0.112/29","0.0.0.0/0"],
+  "policy":[["Staff","Services"],["Staff","Internet"],["Guest","Internet"],["Management","Services"]]
+}

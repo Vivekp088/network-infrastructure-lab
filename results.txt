@@ -1,0 +1,12 @@
+VLAN omitted
+  Staff -> Services | destination VLAN missing
+  Guest -> Services | destination VLAN missing
+  Guest -> Internet | permitted
+Connected route omitted
+  Staff -> Services | unexpected route
+  Guest -> Services | unexpected route
+  Guest -> Internet | permitted
+Reference design
+  Staff -> Services | permitted
+  Guest -> Services | policy denied
+  Guest -> Internet | permitted
