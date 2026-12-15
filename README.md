@@ -14,7 +14,18 @@ Vivek Patel · CCNA study · Network engineering · Offline application
 
 </div>
 
-A personal engineering project developed with AI assistance to explore practical network design and troubleshooting. The Studio turns a four-VLAN office design into an interactive browser lab with fault injection, ordered path explanations, intent verification and an independent VLSM planner.
+## Abstract
+
+I built Network Infrastructure Studio to explore how network segmentation, routing decisions, address planning and packet observations relate to practical infrastructure troubleshooting. The application combines a four-VLAN office model, multi-site static routing exercises, a VLSM planner and a bounded offline PCAP header explorer. Python and JavaScript implementations support repeatable verification of selected network decisions. The goal is to practice designing, diagnosing and validating networks while distinguishing modeled forwarding from actual network connectivity.
+
+## Engineering edition v2.0
+
+- Three-site routing topology with link failure, manually configured alternate path, loop detection and missing-route exercises.
+- Import classic Ethernet PCAP files locally or download a constructed three-frame teaching capture.
+- Independent Python and browser header parsers, cross-language parity and real browser checks.
+- Distinct responsive engineering-blueprint theme and documented local launch.
+
+See [engineering guide](docs/engineering-v2.md). The simulator does not implement OSPF convergence or live packet transmission. The capture explorer is limited to selected headers; it does not replace Wireshark.
 
 ## Launch the Studio
 
@@ -83,10 +94,10 @@ flowchart TD
 ```sh
 python lab.py
 python -m unittest -v
-node --test studio.test.cjs
+node --test studio.test.cjs advanced.test.cjs
 ```
 
-Python 3.10+ and Node 22 are recommended. The original seven regression cases remain; the parity test compares 80 browser-engine decisions with Python. The browser UI walkthrough is documented separately.
+Python 3.10+ and Node 22 are recommended. The original seven regression cases remain; the parity test compares 80 browser-engine decisions with Python. The expanded CI exercises the browser itself and produces screenshot artifacts.
 
 [Reference configuration](topology.json) · [Original expected output](results.txt) · [Full architecture](docs/architecture.md)
 

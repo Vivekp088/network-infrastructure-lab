@@ -22,10 +22,29 @@ jobs:
       - name: Python validation and browser engine parity
         run: python -m unittest -v
       - name: Browser engine regression suite
-        run: node --test studio.test.cjs
+        run: node --test studio.test.cjs advanced.test.cjs
       - name: Check interface JavaScript syntax
         run: node --check studio/app.js
       - uses: actions/upload-artifact@v4
         with:
           name: network-studio-${{ matrix.os }}
           path: studio/
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: |
+          python -m http.server 8765 --bind 127.0.0.1 --directory studio &
+          trap 'kill $!' EXIT
+          LOCAL_CHROME=$(which google-chrome) node tests/site-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: network-browser-screenshots
+          path: network-*.png
