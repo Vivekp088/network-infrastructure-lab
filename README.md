@@ -1,6 +1,6 @@
 <div align="center">
 
-# Network Infrastructure Studio
+# Route Studio
 
 **Design. Break. Diagnose. Verify.**
 
@@ -10,9 +10,13 @@ Vivek Patel · CCNA study · Network engineering · Offline application
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES2020-F7DF1E?logo=javascript&logoColor=black)
 [![Checks](https://github.com/Vivekp088/network-infrastructure-lab/actions/workflows/checks.yml/badge.svg)](https://github.com/Vivekp088/network-infrastructure-lab/actions/workflows/checks.yml)
 
-[Learning guide](docs/lab-guide.md) · [Architecture](docs/architecture.md) · [Portfolio](https://vivekp088.github.io/)
+[Learning guide](docs/lab-guide.md) · [Architecture](docs/architecture.md)
 
-[Launch app](https://vivekp088.github.io/work/network/) · [Field guide](https://vivekp088.github.io/work/network/guide.html) · [All applications](https://vivekp088.github.io/apps/)
+[Launch app](https://vivekp088.github.io/work/network/) · [Field guide](https://vivekp088.github.io/work/network/guide.html)
+
+Trace a packet through a model office. Pin a working design and see which paths change when a route disappears.
+
+[FAQ](https://vivekp088.github.io/work/network/guide.html#faq) · [Download source](https://github.com/Vivekp088/network-infrastructure-lab/archive/refs/heads/main.zip)
 
 </div>
 
@@ -22,11 +26,11 @@ Choose **Path audit · TXT** to download a dated plain-text snapshot of the curr
 
 I built Network Infrastructure Studio to explore how network segmentation, routing decisions, address planning and packet observations relate to practical infrastructure troubleshooting. The application combines a four-VLAN office model, multi-site static routing exercises, a VLSM planner and a bounded offline PCAP header explorer. Python and JavaScript implementations support repeatable verification of selected network decisions. The goal is to practice designing, diagnosing and validating networks while distinguishing modeled forwarding from actual network connectivity.
 
-## Infrastructure Design Studio v2.1
+## Interactive analysis
 
 The studio now opens on a topology-and-trace canvas. Edit modeled VLAN membership, connected routes and permits, export the current topology, or apply a compatible four-role VLSM plan. A blocked path passes an intended-denial check only when the access policy caused the denial. Editing inputs invalidates the previous export. The separate [lab notebook](studio/guide.html) describes the experiments. The legacy Python reference model still validates the original address block; custom browser configurations are not executable device configurations.
 
-## Engineering edition v2.0
+## Technical design
 
 - Three-site routing topology with link failure, manually configured alternate path, loop detection and missing-route exercises.
 - Import classic Ethernet PCAP files locally or download a constructed three-frame teaching capture.
