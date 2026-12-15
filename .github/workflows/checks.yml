@@ -21,6 +21,11 @@ jobs:
           node-version: '22'
       - name: Python validation and browser engine parity
         run: python -m unittest -v
+      - name: Reproduce offline Wireshark captures
+        run: |
+          python -m pip install dpkt==1.9.8
+          python build_protocol_lab.py
+          git diff --exit-code -- studio/frames.js
       - name: Browser engine regression suite
         run: node --test studio.test.cjs advanced.test.cjs
       - name: Check interface JavaScript syntax

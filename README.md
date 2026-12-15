@@ -1,6 +1,10 @@
 <div align="center">
 
-# Route Studio
+# Network Infrastructure Lab
+
+Follow a client from its first DHCP message to a remote service. Test LAN and WAN failures.
+
+[Trace a connection](https://vivekp088.github.io/work/network/wire.html) · [Local exercise](https://vivekp088.github.io/work/network/wire.html#bench)
 
 **Design. Break. Diagnose. Verify.**
 
@@ -116,3 +120,12 @@ Python 3.10+ and Node 22 are recommended. The original seven regression cases re
 ## Scope
 
 Educational forward-path model only. It does not send packets, scan networks, configure devices or simulate DHCP, DNS, NAT, return traffic or full switching behavior. The independent subnet planner does not modify the fixed reference topology. No live device validation is claimed.
+
+## Follow the first connection
+
+The protocol lab offers four synthetic Ethernet captures for Wireshark. Compare the healthy nine-frame trace with an incomplete lease exchange, an NXDOMAIN response and a repeated SYN. Submit the frame number and next verification step for each diagnosis. The offline generator reads no network interfaces.
+
+```sh
+python -m pip install dpkt==1.9.8
+python build_protocol_lab.py
+```
