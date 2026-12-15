@@ -1,0 +1,3 @@
+# Design studio refinement
+
+The canvas separates design, addressing, multi-site routing and packet analysis into tools instead of a long scrolling landing page. The office model supports editing trunk membership, route prefixes and permits. Compatible VLSM plans rebuild the four reference role subnets; other plans remain independently exportable. Stale plans are invalidated on input changes. A failure due to missing route or VLAN cannot establish policy isolation. The fixed Python reference model remains an independent check for the original topology, not a validator of custom browser designs. No live device configuration, dynamic routing or PCAPNG support.

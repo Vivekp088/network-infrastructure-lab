@@ -18,6 +18,10 @@ Vivek Patel · CCNA study · Network engineering · Offline application
 
 I built Network Infrastructure Studio to explore how network segmentation, routing decisions, address planning and packet observations relate to practical infrastructure troubleshooting. The application combines a four-VLAN office model, multi-site static routing exercises, a VLSM planner and a bounded offline PCAP header explorer. Python and JavaScript implementations support repeatable verification of selected network decisions. The goal is to practice designing, diagnosing and validating networks while distinguishing modeled forwarding from actual network connectivity.
 
+## Infrastructure Design Studio v2.1
+
+The studio now opens on a topology-and-trace canvas. Edit modeled VLAN membership, connected routes and permits, export the current topology, or apply a compatible four-role VLSM plan. A blocked path passes an intended-denial check only when the access policy caused the denial. Editing inputs invalidates the previous export. The separate [lab notebook](studio/guide.html) describes the experiments. The legacy Python reference model still validates the original address block; custom browser configurations are not executable device configurations.
+
 ## Engineering edition v2.0
 
 - Three-site routing topology with link failure, manually configured alternate path, loop detection and missing-route exercises.
