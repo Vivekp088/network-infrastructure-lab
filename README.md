@@ -12,7 +12,11 @@ Vivek Patel · CCNA study · Network engineering · Offline application
 
 [Learning guide](docs/lab-guide.md) · [Architecture](docs/architecture.md) · [Portfolio](https://vivekp088.github.io/)
 
+[Launch app](https://vivekp088.github.io/work/network/) · [Field guide](https://vivekp088.github.io/work/network/guide.html) · [All applications](https://vivekp088.github.io/apps/)
+
 </div>
+
+Choose **Path audit · TXT** to download a dated plain-text snapshot of the current view. This report uses the applied office model. The return path and real network state are outside its scope. Check the file for sensitive details before sharing.
 
 ## Abstract
 
