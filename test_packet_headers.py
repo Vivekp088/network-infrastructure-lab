@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parent
 class PacketParity(unittest.TestCase):
     def test_sample(self):
         script="const a=require('./studio/advanced.js');const b=a.packetSample();console.log(JSON.stringify({hex:Buffer.from(b).toString('hex'),rows:a.parseCapture(b)}))"
-        r=json.loads(subprocess.check_output(["node","-e",script],cwd=ROOT,text=True))
+        r=json.loads(subprocess.check_output(["node","-e",script],cwd=ROOT,encoding="utf-8"))
         raw=bytes.fromhex(r["hex"])
         self.assertEqual(parse(raw),r["rows"])
         self.assertEqual(len(r["rows"]),3)

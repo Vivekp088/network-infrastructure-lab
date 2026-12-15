@@ -21,3 +21,6 @@ These are controlled experiments, not claims of production incidents. Browser sc
 
 ## Further learning
 [Wireshark user guide](https://www.wireshark.org/docs/wsug_html_chunked/) · [Cisco Networking Academy](https://www.netacad.com/) · [FRRouting documentation](https://docs.frrouting.org/) · [Python ipaddress](https://docs.python.org/3/library/ipaddress.html). Use authorized isolated environments for real device configurations; this repository does not implement a Containerlab deployment or OSPF lab.
+
+## Observed cross-platform regression
+The initial Windows job [49464069853](https://github.com/Vivekp088/network-infrastructure-lab/actions/runs/49464069853) failed while comparing the packet-header JSON emitted by Node with Python: Unicode placeholders and arrows differed under the platform's implicit subprocess decoding. Linux and Chromium passed. The correction specifies UTF-8 when decoding Node output. Rerun the complete release checks before merging; this documents an actual failed test, not a packet-forwarding defect.
