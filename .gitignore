@@ -1,3 +1,13 @@
 __pycache__/
 *.py[cod]
 .venv/
+
+# Local configuration and generated development files
+.env
+.env.*
+!.env.example
+.DS_Store
+.pytest_cache/
+.coverage
+htmlcov/
+node_modules/
