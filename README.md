@@ -26,6 +26,19 @@ Trace a packet through a model office. Pin a working design and see which paths 
 
 Choose **Path audit · TXT** to download a dated plain-text snapshot of the current view. This report uses the applied office model. The return path and real network state are outside its scope. Check the file for sensitive details before sharing.
 
+## Choose a network
+
+| Exercise | What to check |
+| --- | --- |
+| OFFICE-01 | Staff 10, Guest 20, Services 30 and Management 40. The canvas and the exported path audit show the active subnet plan. |
+| WAN-01 | Follow a static route between HQ, Branch and DR. A working link can still carry the wrong route. |
+| PATH-01 | Step through the DNS lookup and web request. The history table and device controls work from the keyboard. |
+| WIRE-01 | Inspect four generated captures offline. Compare the nine-frame handshake sequence with a missing offer, a negative DNS answer and a repeated SYN. |
+
+The portfolio’s short switching exercise uses its own VLANs. Compare names and network IDs before comparing numbers. The office model checks one direction. It sends no traffic to the named hosts.
+
+Run `node --test advanced.test.cjs studio.test.cjs` to verify the capture digests, timestamps, invalid records, route decisions and recovery. For the browser checks serve `studio/` on port 8765 and run `node tests/site-smoke.cjs` with Playwright. Rebuild the path view after editing its source with `esbuild studio/path.js --bundle --minify --outfile=studio/path.bundle.js` and d3-shape installed.
+
 ## Abstract
 
 I built Network Infrastructure Studio to explore how network segmentation, routing decisions, address planning and packet observations relate to practical infrastructure troubleshooting. The application combines a four-VLAN office model, multi-site static routing exercises, a VLSM planner and a bounded offline PCAP header explorer. Python and JavaScript implementations support repeatable verification of selected network decisions. The goal is to practice designing, diagnosing and validating networks while distinguishing modeled forwarding from actual network connectivity.

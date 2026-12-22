@@ -19,7 +19,7 @@ def parse(data):
     o=24; rows=[]
     while o<len(data):
         if len(rows)>=2000 or o+16>len(data):raise ValueError("Record limit or truncated header")
-        _,fraction,n,orig=struct.unpack_from(endian+"IIII",data,o)
+        seconds,fraction,n,orig=struct.unpack_from(endian+"IIII",data,o)
         p=o+16;end=p+n
         if fraction>=(10**9 if nano else 10**6) or n>snap or n>orig or end>len(data):raise ValueError("Invalid record")
         protocol="Truncated Ethernet";src=dst=ports="—"
@@ -41,7 +41,8 @@ def parse(data):
                         fragment=struct.unpack_from(">H",data,q+6)[0]&0x1fff
                         if not fragment and proto in (6,17) and total>=ihl+4 and q+ihl+4<=end:
                             a,b=struct.unpack_from(">HH",data,q+ihl);ports=f"{a} → {b}"
-        rows.append(dict(number=len(rows)+1,protocol=protocol,source=src,destination=dst,ports=ports,captured=n,original=orig))
+        timestamp = seconds + fraction / (10**9 if nano else 10**6)
+        rows.append(dict(number=len(rows)+1,time=timestamp,protocol=protocol,source=src,destination=dst,ports=ports,captured=n,original=orig))
         o=end
     return rows
 
