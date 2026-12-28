@@ -2,6 +2,8 @@
 
 # Network Infrastructure Lab
 
+[**Illustrated case study**](docs/case-study/README.md) · [Open demo](https://vivekp088.github.io/work/network/wire.html)
+
 Follow a client from its first DHCP message to a remote service. Test LAN and WAN failures.
 
 [Trace a connection](https://vivekp088.github.io/work/network/wire.html) · [Local exercise](https://vivekp088.github.io/work/network/wire.html#bench)
