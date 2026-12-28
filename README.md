@@ -4,6 +4,8 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/repository-banner-dark.svg"><img src="docs/assets/repository-banner-light.svg" alt="Network Infrastructure Lab — Routing • VLAN isolation • Offline fault analysis" width="760"></picture>
 
+[**Illustrated case study**](docs/case-study/README.md) · [Contributing](CONTRIBUTING.md) · [Open demo](https://vivekp088.github.io/work/network/wire.html)
+
 Follow a client from its first DHCP message to a remote service. Test LAN and WAN failures.
 
 [Trace a connection](https://vivekp088.github.io/work/network/wire.html) · [Local exercise](https://vivekp088.github.io/work/network/wire.html#bench)
@@ -144,7 +146,3 @@ The protocol lab offers four synthetic Ethernet captures for Wireshark. Compare 
 python -m pip install dpkt==1.9.8
 python build_protocol_lab.py
 ```
-
-## Contributing
-
-See [contribution guidelines](CONTRIBUTING.md) for reproducible changes and validation expectations.
